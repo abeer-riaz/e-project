@@ -26,7 +26,7 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
      
-      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+      <ul id="mainNav" class="navbar-nav mx-auto mb-2 mb-lg-0">
         <li class="nav-item">
           <a class="nav-link text-danger fw-bold" aria-current="page" href="./index.html" target="_top">Home</a>
         </li>
@@ -46,6 +46,15 @@
           <a class="nav-link text-danger fw-bold" href="#contact">Contact</a>
         </li>
       </ul>
+
+
+     <div class="visitor-box my-2 my-lg-0">
+        <span class="pulse-dot"></span>
+        <strong id="visitorCount">000000</strong>
+        <span>Visitors</span>
+      </div>
+      
+
       
     <form class="d-flex" onsubmit="searchSection(event)">
     <input class="form-control me-2"
@@ -65,7 +74,7 @@
   </section>
 
 
-  <section class="hero-section">
+  <section id="home" class="hero-section">
     <div class="hero">
       <img src="./images/Climbers Beneath Jagged Peaks-compressed.webp" class="hero-img">
     </div>
@@ -470,19 +479,19 @@
 <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel"  data-bs-interval="2000">
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img src="./images/Lone Hiker Above Golden Mountain Clouds-compressed.webp" class="d-block w-100" alt="image1">
+      <img src="./images/Sunset Summit Hiker Above the Clouds.png" class="d-block w-100" alt="image1">
     </div>
     <div class="carousel-item ">
-      <img src="./images/Sunset Summit Hiker Above the Clouds-50kb.webp" class="d-block w-100" alt="image2">
+      <img src="./images/Lone Hiker Above Golden Mountain Clouds.png" class="d-block w-100" alt="image2">
     </div>
     <div class="carousel-item">
       <img src="./images/Climber Against the Frozen Peaks-compressed.webp" class="d-block w-100" alt="image3">
     </div>
     <div class="carousel-item">
-      <img src="./images/Powder Turn Beneath Snowy Peaks-50kb.webp" class="d-block w-100" alt="image4">
+      <img src="./images/Powder Turn Beneath Snowy Peaks.png" class="d-block w-100" alt="image4">
     </div>
     <div class="carousel-item">
-      <img src="./images/Peters_Layne_SC_07262025_RopeTeamsAtSunrise--S--50kb.webp" class="d-block w-100" alt="image4">
+      <img src="images/Peters_Layne_SC_07262025_RopeTeamsAtSunrise--S-.jpeg" class="d-block w-100" alt="image4">
     </div>
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
@@ -516,7 +525,7 @@
 
                 <div class="card border-0 shadow p-4">
 
-                    <form action="https://formsubmit.co/abeer2606b@aptechgdn.net"
+                    <form id="contactForm"  action="https://formsubmit.co/abeer2606b@aptechgdn.net"
                         method="POST">
 
                         <input type="hidden" name="_subject"
@@ -627,6 +636,33 @@
     </footer>
   </section>
 
+
+
+
+ <button id="topBtn" title="Back to top">↑</button>
+
+  <!-- Bottom Ticker -->
+  <div class="bottom-ticker">
+      <div class="ticker-item">
+          <span>🕒</span>
+          <span id="dateTime">Loading date and time...</span>
+      </div>
+
+      <div class="ticker-marquee-wrap">
+          <div class="ticker-marquee">
+              🏔️ Welcome to Alpine Ascents &nbsp;|&nbsp; Mount Everest: 8,848.86m &nbsp;|&nbsp; Mount Kilimanjaro: 5,895m &nbsp;|&nbsp; Mont Blanc: 4,806m &nbsp;|&nbsp; Responsible mountaineering starts with preparation!
+          </div>
+      </div>
+
+      <div class="ticker-item">
+          <span>📍</span>
+          <span id="location">Locating...</span>
+          <span class="mx-1">|</span>
+          <span>Visitors: <strong id="tickerVisitors">000000</strong></span>
+      </div>
+  </div>
+
+     
      
 
 
@@ -634,40 +670,209 @@
 <script src="./bootstrap js/bootstrap.js"></script>
 <script>
 
-function searchSection(event) {
-  event.preventDefault();
-
-  let search = document.getElementById("searchInput").value.toLowerCase().trim();
-
-  if (search === "") {
-    alert("Please fill the search field first");
-    return;
-  }
-
-  let links = document.querySelectorAll(".navbar .nav-link");
-  let found = false;
-
-  links.forEach(link => {
-    let name = link.innerText.toLowerCase();
-    let href = link.getAttribute("href");
-
-    if (name.includes(search) && href.startsWith("#")) {
-      let section = document.querySelector(href);
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" });
-        found = true;
-      }
+ function showAlert() {
+        alert("Please fill out the contact form first!");
     }
-  });
 
-  if (!found) {
-    alert("No result found");
-  }
-}
+    function searchSection(event) {
+        event.preventDefault();
 
-function showAlert() {
-  alert("Fill out the contact form first");
-}
+        let search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+        if (search === "") {
+            alert("Please fill in the search field first!");
+            return;
+        }
+
+        let links = document.querySelectorAll(".navbar-nav .nav-link");
+        let found = false;
+
+        links.forEach(link => {
+            let name = link.innerText.toLowerCase();
+
+            if (name.includes(search)) {
+                let href = link.getAttribute("href");
+
+                if (href.startsWith("#")) {
+                    let section = document.querySelector(href);
+                    if (section) {
+                        section.scrollIntoView({ behavior: "smooth" });
+                        found = true;
+                    }
+                } else {
+                    window.location.href = href;
+                    found = true;
+                }
+            }
+        });
+
+        if (!found) {
+            alert("No result found!");
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        function setText(id, value) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value ?? "";
+        }
+
+        // VISITOR COUNTER
+        try {
+            let visitors = Number(localStorage.getItem("alpineVisitors") || 0);
+            visitors++;
+            localStorage.setItem("alpineVisitors", visitors);
+
+            let current = Math.max(0, visitors - 25);
+            const counterAnim = setInterval(() => {
+                current++;
+                if (current >= visitors) {
+                    current = visitors;
+                    clearInterval(counterAnim);
+                }
+                const formattedVisitors = String(current).padStart(6, "0");
+                setText("visitorCount", formattedVisitors);
+                setText("tickerVisitors", formattedVisitors);
+            }, 30);
+        } catch (error) {
+            console.warn("Visitor counter unavailable:", error);
+        }
+
+        // DATE AND TIME
+        function updateDateTime() {
+            setText("dateTime", new Date().toLocaleString());
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+
+        // CURRENT LOCATION
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                position => {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+                    setText("location", `Lat: ${latitude.toFixed(2)}, Lon: ${longitude.toFixed(2)}`);
+                },
+                () => setText("location", "Location unavailable")
+            );
+        } else {
+            setText("location", "Geolocation is not supported.");
+        }
+
+        // ACTIVE NAVIGATION (Highlights Home on load & updates automatically on scroll/hash visit)
+        function updateActiveNavigation() {
+            const sections = document.querySelectorAll("section[id]");
+            const links = document.querySelectorAll("#mainNav .nav-link");
+
+            let current = "home"; // Default active section when visiting the website
+
+            // Check if user arrived via a direct hash link like #Expeditions or #contact
+            if (window.scrollY < 120 && window.location.hash) {
+                const hashId = window.location.hash.slice(1);
+                if (document.getElementById(hashId)) {
+                    current = hashId;
+                }
+            } else {
+                sections.forEach(section => {
+                    if (window.scrollY >= section.offsetTop - 180) {
+                        current = section.id;
+                    }
+                });
+
+                // Highlight Contact if scrolled to the very bottom of the page
+                if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 50) {
+                    current = "contact";
+                }
+            }
+
+            links.forEach(link => {
+                const href = link.getAttribute("href");
+                const isHomeActive = (current === "home" && (href === "#home" || href === "./index.html"));
+                const isSectionActive = (href === "#" + current);
+
+                link.classList.toggle("active", isHomeActive || isSectionActive);
+            });
+        }
+
+        window.addEventListener("scroll", updateActiveNavigation);
+        window.addEventListener("hashchange", updateActiveNavigation);
+        updateActiveNavigation();
+
+        // BACK TO TOP
+        const topBtn = document.getElementById("topBtn");
+        if (topBtn) {
+            topBtn.style.display = "none";
+
+            window.addEventListener("scroll", () => {
+                topBtn.style.display = window.scrollY > 500 ? "block" : "none";
+            });
+
+            topBtn.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+        }
+
+      
+        document.addEventListener("click", event => {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link) return;
+
+            const href = link.getAttribute("href");
+            if (!href || href === "#") return;
+
+            const target = document.getElementById(href.slice(1));
+            if (!target) return;
+
+            event.preventDefault();
+
+            document.querySelectorAll("#mainNav .nav-link").forEach(navLink => {
+                navLink.classList.toggle("active", navLink.getAttribute("href") === href);
+            });
+
+            target.scrollIntoView({ behavior: "smooth" });
+        });
+
+      
+        function revealOnScroll() {
+            document.querySelectorAll(".reveal").forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add("active");
+                }
+            });
+        }
+        window.addEventListener("scroll", revealOnScroll);
+        revealOnScroll();
+    });
+
+
+
+const form = document.getElementById("contactForm");
+
+const inputs = form.querySelectorAll("input:not([type='hidden']), textarea");
+
+inputs.forEach(input => {
+
+    const savedValue = localStorage.getItem(input.name);
+
+    if (savedValue !== null) {
+        input.value = savedValue;
+    }
+
+    input.addEventListener("input", function() {
+        localStorage.setItem(input.name, input.value);
+    });
+
+});
+
+form.addEventListener("submit", function() {
+    inputs.forEach(input => {
+        localStorage.removeItem(input.name);
+    });
+});
+
 
 
 </script>

@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Destination</title>
     <link rel="stylesheet" href="./assests/style.css">
     <link rel="stylesheet" href="./bootstrap css/bootstrap.css">
     <link rel="stylesheet" href="./bootstrap css/style.css">
+    <link rel="shortcut icon" href="./images/Alpine Ascents Mountain Logo-compressed.webp">
     <style>
         
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -16,6 +17,36 @@
     padding: 0;
     box-sizing: border-box;
 }
+#mainNav .nav-link {
+    position: relative;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+#mainNav .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background-color: #dc3545;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+#mainNav .nav-link:hover::after,
+#mainNav .nav-link.active::after {
+    width: 75%;
+}
+#mainNav .nav-link.active {
+    background-color: rgba(220, 53, 69, 0.12);
+    color: #b02a37 !important;
+    font-weight: 800 !important;
+}
+
+
+
 body{
     font-family: 'Inter', sans-serif;
     min-height: 100vh;
@@ -169,6 +200,87 @@ footer{
     font-size: 27px;
 }
 }
+
+.visitor-box {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 12px;
+    white-space: nowrap;
+}
+.visitor-box .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulseDot 1.5s infinite;
+}
+#visitorCount,
+#tickerVisitors {
+    font-family: 'Courier New', monospace;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #38bdf8;
+}
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* Fixed Bottom Ticker Bar */
+.bottom-ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    background: linear-gradient(90deg, #0b132b, #1c2541, #0b132b);
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    font-size: 13px;
+    z-index: 9999;
+    border-top: 2px solid #dc3545;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.3);
+}
+.ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+.ticker-marquee-wrap {
+    flex: 1;
+    overflow: hidden;
+    margin: 0 18px;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0 12px;
+}
+.ticker-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: tickerScroll 28s linear infinite;
+    color: #e2e8f0;
+}
+@keyframes tickerScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+@media (max-width: 768px) {
+    .ticker-marquee-wrap { display: none; }
+    .bottom-ticker { font-size: 11px; padding: 0 10px; }
+}
+
     </style>
 </head>
 <body>
@@ -187,7 +299,7 @@ footer{
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
      
-      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+      <ul id="mainNav" class="navbar-nav mx-auto mb-2 mb-lg-0">
         <li class="nav-item">
           <a class="nav-link text-danger fw-bold" aria-current="page" href="./index.html" target="_top">Home</a>
         </li>
@@ -207,6 +319,13 @@ footer{
           <a class="nav-link text-danger fw-bold" href="./index.html#contact">Contact</a>
         </li>
       </ul>
+
+
+      <div class="visitor-box my-2 my-lg-0">
+        <span class="pulse-dot"></span>
+        <strong id="visitorCount">000000</strong>
+        <span>Visitors</span>
+      </div>
     
          <form class="d-flex" onsubmit="searchSection(event)">
     <input class="form-control me-2"
@@ -297,6 +416,28 @@ footer{
 
     </main>
     </div>
+
+
+     <div class="bottom-ticker">
+        <div class="ticker-item">
+            <span>🕒</span>
+            <span id="dateTime">Loading date and time...</span>
+        </div>
+
+        <div class="ticker-marquee-wrap">
+            <div class="ticker-marquee">
+                🏔️ Alpine Ascents GeoLocate &nbsp;|&nbsp; Track your coordinates before embarking on mountain trails &nbsp;|&nbsp; Stay safe on every ascent!
+            </div>
+        </div>
+
+        <div class="ticker-item">
+            <span>📍</span>
+            <span id="location">Locating...</span>
+            <span class="mx-1">|</span>
+            <span>Visitors: <strong id="tickerVisitors">000000</strong></span>
+        </div>
+    </div>
+
     <script src="./assests/script.js"></script>
     <script>
         const locateBtn = document.getElementById("locateBtn");
@@ -441,6 +582,52 @@ function searchSection(event) {
         alert("No result found!");
     }
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    function setText(id, value) {
+        const element = document.getElementById(id);
+        if (element) element.textContent = value ?? "";
+    }
+
+    // Automatically highlight active page link in navbar
+    const currentPage = window.location.pathname.split("/").pop() || "destination.html";
+    document.querySelectorAll("#mainNav .nav-link").forEach(link => {
+        const href = link.getAttribute("href");
+        link.classList.toggle("active", href.endsWith(currentPage));
+    });
+
+    try {
+        let visitors = Number(localStorage.getItem("alpineVisitors") || 0);
+        visitors++;
+        localStorage.setItem("alpineVisitors", visitors);
+
+        const formattedVisitors = String(visitors).padStart(6, "0");
+        setText("visitorCount", formattedVisitors);
+        setText("tickerVisitors", formattedVisitors);
+    } catch (error) {
+        console.warn("Visitor counter unavailable:", error);
+    }
+
+    function updateDateTime() {
+        setText("dateTime", new Date().toLocaleString());
+    }
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            position => {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                setText("location", `Lat: ${latitude.toFixed(2)}, Lon: ${longitude.toFixed(2)}`);
+            },
+            () => setText("location", "Location unavailable")
+        );
+    } else {
+        setText("location", "Geolocation is not supported.");
+    }
+});
 </script>
 
 </body>
