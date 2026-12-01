@@ -1,0 +1,226 @@
+{
+  "navbar": {
+    "logo": {
+      "src": "./images/Apline Ascents Mountain Logo.png",
+      "alt": "logo"
+    },
+    "links": [
+      { "text": "Home", "href": "./index.html", "target": "_top" },
+      { "text": "Expeditions", "href": "#Expeditions" },
+      { "text": "Destination", "href": "./destination.html" },
+      { "text": "About-Us", "href": "#About-Us" },
+      { "text": "Gallery", "href": "#gallery" },
+      { "text": "Contact", "href": "#contact" }
+    ]
+  },
+  "hero": {
+    "image": {
+      "src": "./images/Climbers Beneath Jagged Peaks-compressed.webp",
+      "alt": "heroimg"
+    },
+    "tagline": "NEVER STOP EXPLORING",
+    "sup": "TM",
+    "titleLine1": "Gear Up For",
+    "titleLine2": "Greater Heights",
+    "subtitleLine1": "Premium mountaineering gear for your",
+    "subtitleLine2": "next adventure.",
+    "buttonText": "Explore More ➔",
+    "buttonHref": "#About-Us"
+  },
+  "mountainExplore": {
+    "tagline": "DISCOVER YOUR NEXT ADVENTURE",
+    "heading": "EXPLORE THE MOUNTAINS",
+    "description": "Experience breathtaking destinations and unforgettable mountain adventures.",
+    "cards": [
+      {
+        "img": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900",
+        "alt": "Majestic snow-covered mountain peaks",
+        "tag": "HIGH ALTITUDE",
+        "title": "Mount Everest",
+        "description": "Mount Everest is the highest mountain in the world, located in the Himalayas between Nepal and China. Standing at 8,848.86 meters, it is famous for its snow-covered peaks, beautiful landscapes, and breathtaking views. It attracts climbers and adventure lovers from all over the world. Climbing Everest is a challenging experience that requires courage, strength, and proper preparation.",
+        "btnText": "Explore More ->",
+        "btnHref": "#Expeditions"
+      },
+      {
+        "img": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900",
+        "alt": "Beautiful mountain landscape beneath a starry sky",
+        "tag": "MOUNTAIN ADVENTURE",
+        "title": "Mount Killimanjaro",
+        "description": "Mount Kilimanjaro is the highest mountain in Africa, located in Tanzania. Standing at 5,895 meters, it is famous for its snow-covered peak, beautiful landscapes, and unique wildlife. It attracts climbers and adventure lovers from all over the world. Climbing Kilimanjaro is a memorable experience that offers breathtaking views and a true sense of achievement.",
+        "btnText": "Explore More ->",
+        "btnHref": "#Expeditions"
+      },
+      {
+        "img": "https://images.unsplash.com/photo-1464278533981-50106e6176b1?w=900",
+        "alt": "Dramatic alpine mountain scenery",
+        "tag": "ALPINE EXPLORATION",
+        "title": "Mont Blanc",
+        "description": "Mont Blanc is the highest mountain in the Alps, located on the border between France and Italy. Standing at approximately 4,806 meters, it is famous for its stunning snow-covered peaks and breathtaking scenery. It attracts climbers, hikers, and nature lovers from around the world. Mont Blanc is a popular destination for mountain adventures and outdoor activities.",
+        "btnText": "Explore More →",
+        "btnHref": "#Expeditions"
+      }
+    ]
+  },
+  "expeditions": {
+    "history": {
+      "heading": "The History of Mountains",
+      "description": "Welcome to Mountain World, a place where nature meets beauty and adventure begins. Mountains are among the most beautiful wonders of our planet. Their tall peaks, green valleys, snowy landscapes, and fresh air attract millions of visitors every year....."
+    },
+    "adventure": {
+      "heading": "Mountain History & Adventure",
+      "description": "Explore the beauty, history, and wonders of mountains. Discover how mountains were formed, learn about their ancient history, and enjoy the amazing world of nature.",
+      "cards": [
+        {
+          "img": "./images/Peters_Layne_SC_07262025_RopeTeamsAtSunrise--S--50kb.webp",
+          "alt": "Mountain Exploration",
+          "title": "Mountain Exploration and Adventure",
+          "text": "Mountains are among the most beautiful natural features on Earth. They were formed millions of years ago through the movement of tectonic plates, volcanic activity, and erosion. Mountains are home to many plants, animals, and unique ecosystems. Their high peaks and deep valleys make them wonderful places to explore."
+        },
+        {
+          "img": "./images/153245593-compressed.webp",
+          "alt": "Old Mountains",
+          "title": "The World's Oldest Mountains",
+          "text": "The history of mountains began millions of years ago. Powerful movements beneath the Earth's surface formed many mountain ranges. Some mountains were created by volcanic eruptions, while others developed when tectonic plates collided. Over time, wind, rain, snow, and glaciers slowly changed their shapes."
+        },
+        {
+          "img": "./images/1090db19f9a7d6df4d1b17694702d9575f4d8261-compressed.webp",
+          "alt": "Mountain Nature",
+          "title": "Mountains: A History Written by Nature",
+          "text": "Mountain exploration has a long and interesting history. Early explorers traveled through mountains to discover new lands and trade routes. Today, people enjoy hiking, trekking, camping, skiing, and mountain climbing. These activities help people experience nature and discover beautiful landscapes."
+        },
+        {
+          "img": "./images/peak-sunset-triumph-stockcake-50kb.webp",
+          "alt": "Mountain Sunset",
+          "title": "Discover the Ancient Mountains",
+          "text": "Mountains play an important role in maintaining the natural balance of our planet. They provide fresh water through rivers, glaciers, and snowfall. They are also home to forests and wildlife. Mountains support biodiversity and help protect the natural environment."
+        }
+      ]
+    },
+    "mission": {
+      "img": "./images/our mission-50kb.webp",
+      "alt": "Our Mission",
+      "title": "Our Mission",
+      "text": "Our mission is to share the beauty, history, and importance of mountains with people around the world. We aim to educate visitors about famous mountain ranges, natural landscapes, historical discoveries, and mountain adventures. Through pictures, stories, and information, we hope to inspire everyone to explore nature and protect our planet's incredible mountains.",
+      "btnText": "Read More",
+      "btnHref": "#read-more"
+    }
+  },
+  "trips": {
+    "heading": "Explore. Climb. Conquer",
+    "description": "Discover breathtaking peaks, explore beautiful landscapes and experience the thrill of mountain adventures.....",
+    "groups": [
+      [
+        {
+          "img": "./images/beautiful-wide-shot-road-near-mountains-filled-with-snow-pink-purple-sky_181624-2416-compressed.webp",
+          "alt": "Mountain Escape",
+          "title": "Mountain Escape",
+          "text": "Discover breathtaking mountain views and explore the beauty of nature.",
+          "duration": "5 Days",
+          "price": "$799",
+          "per": "/ 2 person",
+          "btnText": "View Package"
+        },
+        {
+          "img": "./images/638330712259251582-compressed.webp",
+          "alt": "Nature Paradise",
+          "title": "Nature's Paradise",
+          "text": "Explore beautiful landscapes and unforgettable destinations.",
+          "duration": "6 Days",
+          "price": "$999",
+          "per": "/ 5 person",
+          "btnText": "View Package"
+        },
+        {
+          "img": "./images/grand-peaks-mount-cook1-compressed.webp",
+          "alt": "Mountain Adventures",
+          "title": "Mountain Adventures",
+          "text": "Experience thrilling mountain journeys and explore hidden places.",
+          "duration": "5 Days",
+          "price": "$799",
+          "per": "/ 4 person",
+          "btnText": "View Package"
+        }
+      ],
+      [
+        {
+          "img": "./images/tumblr_inline_nokqxhLLDf1sylz4h_1280-50kb (1).webp",
+          "alt": "Wild Hiking",
+          "title": "Wild Hiking",
+          "text": "Discover breathtaking mountain views and explore nature.",
+          "duration": "5 Days",
+          "price": "$799",
+          "per": "/ 2 person",
+          "btnText": "View Package"
+        },
+        {
+          "img": "./images/a-wide-river-flows-through-a-dense-green-forest-with-mountains-in-the-background-under-a-clear-blue-sky-free-photo-compressed.webp",
+          "alt": "Explore Trails",
+          "title": "Explore The Trails",
+          "text": "Explore stunning landscapes and enjoy unforgettable adventures.",
+          "duration": "6 Days",
+          "price": "$999",
+          "per": "/ 5 person",
+          "btnText": "View Package"
+        },
+        {
+          "img": "./images/Hikers-Gore-Range-Mountains-Denver-compressed.webp",
+          "alt": "Hiking Adventures",
+          "title": "Hiking Adventures",
+          "text": "Experience thrilling mountain journeys and create lasting memories.",
+          "duration": "5 Days",
+          "price": "$799",
+          "per": "/ 4 person",
+          "btnText": "View Package"
+        }
+      ]
+    ]
+  },
+  "gallery": [
+    { "src": "./images/Sunset Summit Hiker Above the Clouds.png", "alt": "image1" },
+    { "src": "./images/Lone Hiker Above Golden Mountain Clouds.png", "alt": "image2" },
+    { "src": "./images/Climber Against the Frozen Peaks-compressed.webp", "alt": "image3" },
+    { "src": "./images/Powder Turn Beneath Snowy Peaks.png", "alt": "image4" },
+    { "src": "images/Peters_Layne_SC_07262025_RopeTeamsAtSunrise--S-.jpeg", "alt": "image4" }
+  ],
+  "contact": {
+    "heading": "Get In Touch",
+    "subheading": "Have questions about your next adventure? Contact us!",
+    "action": "https://formsubmit.co/abeer2606b@aptechgdn.net",
+    "subjectHidden": "New Message - Alpine Ascents",
+    "templateHidden": "table",
+    "buttonText": "Send Message →"
+  },
+  "sitemap": {
+    "heading": "Site Map",
+    "subheading": "Quick navigation to all pages and sections",
+    "links": [
+      { "text": "Home", "href": "./index.html" },
+      { "text": "Expeditions", "href": "#Expeditions" },
+      { "text": "Destination", "href": "./destination.html" },
+      { "text": "About-Us", "href": "#About-Us" },
+      { "text": "Gallery", "href": "#gallery" },
+      { "text": "Contact", "href": "#contact" }
+    ]
+  },
+  "footer": {
+    "logo": {
+      "src": "./logo img/Alpine Ascent Mountain Logo.png",
+      "alt": "footerimg"
+    },
+    "aboutText": "An educational mountaineering portal celebrating mountain knowledge, responsible adventure and the spirit of exploration.",
+    "columns": [
+      {
+        "title": "EXPLORE",
+        "items": ["About mountaineering", "Climbing styles", "Records", "Gallery"]
+      },
+      {
+        "title": "LEARN",
+        "items": ["Techniques", "Sheltering", "Hazards", "Safety guidelines"]
+      }
+    ],
+    "copyright": "© 2026 Alpine Ascents. All Rights Reserved."
+  },
+  "ticker": {
+    "marqueeText": "🏔️ Welcome to Alpine Ascents &nbsp;|&nbsp; Mount Everest: 8,848.86m &nbsp;|&nbsp; Mount Kilimanjaro: 5,895m &nbsp;|&nbsp; Mont Blanc: 4,806m &nbsp;|&nbsp; Responsible mountaineering starts with preparation!"
+  }
+}
