@@ -24285,4 +24285,21 @@ textarea.form-control-lg {
 
 
 
+.sitemap-link {
+    color: #0b2545;
+    background-color: lightblue;
+    border: 1px solid #e9ecef;
+    transition: all 0.25s ease-in-out;
+}
+
+.sitemap-link:hover {
+    color: #ffffff !important;
+    background-color: lightblue;
+    border-color: #dc3545;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.25);
+}
+
+
+
 
